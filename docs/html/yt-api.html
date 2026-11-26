@@ -61,15 +61,15 @@ APP.ytapi.onStateChange = function(event){
 	console.log('onStateChange', event);
 	// -1 (unstarted), 0 (ended), 1 (playing), 2 (paused), 3 (buffering), 5 (cued)
 	if ( event.data === YT.PlayerState.PAUSED ) {
-		var cur_sec = Math.floor( APP.ytapi.player.getCurrentTime() );
-		APP.url.searchParams.set('t', cur_sec);
+		var cur_sec = event.target.getCurrentTime();
+		APP.url.searchParams.set('t', cur_sec | 0);
 		window.history.replaceState({}, '', APP.url);
 	}
 }
 APP.ytapi.onApiChange = function(event){
 	console.log('onApiChange', event);
 	// -1 (smallest), 0 (default), 1, 2, and 3 (largest).
-	APP.ytapi.player.setOption('captions', 'fontSize', 3);
+	event.target.setOption('captions', 'fontSize', 3);
 }
 
 // This function automatically runs once the API code downloads completely
