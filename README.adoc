@@ -29,5 +29,5 @@ Hacking Tools::
 == Contact
 
 * Twitter/X : https://x.com/RufasWan
-* Reddit    : https://old.reddit.com/r/QuadViewer/
+* Reddit    : https://reddit.com/r/QuadViewer/
 * Discord   : https://discord.gg/r2hD4wzQQe

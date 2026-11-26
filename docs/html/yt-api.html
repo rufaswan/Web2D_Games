@@ -47,6 +47,8 @@ APP.ytapi.onReady = function(event){
 		console.log(res);
 		document.title = res.title;
 	});
+	event.target.unMute();
+	event.target.setPlaybackRate(2);
 	event.target.playVideo();
 }
 APP.ytapi.onError = function(event){
@@ -81,12 +83,13 @@ function onYouTubeIframeAPIReady() {
 		playerVars : {
 			autoplay       : 1, // ON
 			controls       : 1, // ON
-			mute           : 0, // OFF no sound
+			mute           : 0, // OFF no audio
 			rel            : 0, // OFF related videos
+			iv_load_policy : 0, // OFF annotations
 			cc_load_policy : 1, // ON  closed caption
 			enablejsapi    : 1, // ON  for onStateChange
 			origin         : window.location.origin,
-			start          : APP.ytsec,
+			start          : APP.ytsec | 0,
 		},
 		events : {
 			onReady           : APP.ytapi.onReady,

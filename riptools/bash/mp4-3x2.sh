@@ -147,10 +147,13 @@ while [ "$1" ]; do
 					$AUDIO_LOUDNORM       \
 					-max_muxing_queue_size 2048 \
 					"$TMP_MP4"
-				[ -s "$TMP_MP4" ] || rm -v  "$TMP_MP4"  # remove 0 byte file
+
+				# remove 0 byte file
+				[ -s "$TMP_MP4" ] || rm -v  "$TMP_MP4"
+
 				if [ -f "$TMP_MP4" ]; then
 					mv -vf "$TMP_MP4"  "$base-$VIDEO_WXH".mp4
-					touch  --reference="$t1"  "$t1".mp4
+					touch  --reference="$t1"  "$base-$VIDEO_WXH".mp4
 				fi
 				;;
 

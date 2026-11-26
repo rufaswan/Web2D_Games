@@ -87,12 +87,15 @@ APP.onload = function(){
 		console.log('set ytid', APP.ytid);
 		APP.yturl = new URL(`https://www.youtube.com/embed/${APP.ytid}`);
 		APP.yturl.searchParams.set('autoplay'       , 1);
-		APP.yturl.searchParams.set('enablejsapi'    , 1);
+		APP.yturl.searchParams.set('controls'       , 1);
+		APP.yturl.searchParams.set('mute'           , 0);
+		APP.yturl.searchParams.set('rel'            , 0);
+		APP.yturl.searchParams.set('iv_load_policy' , 0);
 		APP.yturl.searchParams.set('cc_load_policy' , 1);
+		APP.yturl.searchParams.set('enablejsapi'    , 0);
 
-		APP.ytsec = APP.url.searchParams.get('t');
-		if ( APP.ytsec )
-			APP.yturl.searchParams.set('start', APP.ytsec);
+		APP.ytsec = APP.url.searchParams.get('t') || 0;
+		APP.yturl.searchParams.set('start', APP.ytsec | 0);
 
 		APP.ytembed.src = APP.yturl.toString();
 

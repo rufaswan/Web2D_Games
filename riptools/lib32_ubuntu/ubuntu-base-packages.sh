@@ -1,26 +1,20 @@
 #!/bin/bash
-<<'////'
-Ubuntu LTS
-	pqrs tuvw xyza bcde fghi jklm nopq
-	rstu vwxy zabc defg hijk lmno pqrs
 
-precise  trusty  xenial  bionic  focal  j  n
-r  v  z  d  h  l
+# Ubuntu LTS
+dist=(
+	# ABCD EFGH IJKL MNOP QRST UVWX YZ
+	dapper  hardy  lucid  precise  trusty  xenial
 
-p  t  x  b  f  j  n
-r  v  z  d  h  l
-////
-dist="precise  trusty  xenial  bionic  focal"
-#dist="dapper"
+	#   AB CDEF GHIJ KLMN OPQR STUV WXYZ
+	bionic  focal  jammy  noble  resolute  # v z
 
-comp="main  multiverse  restricted  universe"
-#comp="main"
+	# ABCD EFGH IJKL MNOP QRST UVWX YZ
+)
 
-arch="i386  amd64"
-#arch="i386"
-
-zipp="xz  bz2  gz"
-locc="archive  old-releases"
+comp=(main  multiverse  restricted  universe)
+arch=(i386  amd64)
+zipp=(xz  bz2  gz)
+locc=(archive  old-releases)
 
 tmp="/tmp/deb_pool.$$"
 pwd="$PWD"
@@ -30,14 +24,14 @@ deb=''
 ##############################
 function loopzip
 {
-	for z in $zipp; do
+	for z in ${zipp[@]}; do
 		echo "zip $z"
 
 		zt="$deb.$z"
 		zp="$pwd/$deb.$z"
 
 		done=''
-		for l in $locc; do
+		for l in ${locc[@]}; do
 			[ "$done" ] && continue
 
 			wget -O "$zt" \
@@ -56,23 +50,21 @@ function loopzip
 			fi
 		done
 	done
-	return;
 }
 ##############################
 function loopcomp
 {
-	for c in $comp; do
+	for c in ${comp[@]}; do
 		echo "comp $c"
 
 		deb="${d}_${c}_${a}_deb"
 		loopzip
 	done
-	return;
 }
 ##############################
 function looparch
 {
-	for a in $arch; do
+	for a in ${arch[@]}; do
 		echo "arch $a"
 
 		pool="pool_${d}_${a}.lst"
@@ -88,12 +80,11 @@ function looparch
 
 		rm -vfr "$tmp"/*
 	done
-	return;
 }
 ##############################
 function loopdist
 {
-	for d in $dist; do
+	for d in ${dist[@]}; do
 		echo "dist $d"
 
 		[ -d "$tmp" ] && rm -vfr "$tmp"
@@ -105,7 +96,6 @@ function loopdist
 
 		rm -vfr "$tmp"
 	done
-	return;
 }
 ##############################
 loopdist
