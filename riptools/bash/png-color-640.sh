@@ -4,28 +4,62 @@
 renice   --priority 19  --pid $$
 taskset  --pid  --cpu-list 0  $$
 
-function png64 {
-	mime=$(file  --brief  --mime-type  "$2" | grep 'image/')
-	[ "$mime" ] || return
+DIR_640=''
+DIR_WORK=$(mktemp -d)
 
-	# png64 6 in.png out.png for dir/file
-	# png64 8 in.png out.png for file
-	opt=''
-	(( $1 == 6 )) && opt='-colors  63  -alpha off'
-	(( $1 == 8 )) && opt='-colors 255'
+# color640  6  PNG  for dir/file
+# color640  8  PNG  for file
+# $1  bpp
+# $2  realpath in
+function color640 {
+	[ -f "$2" ] || return
 
-		#-colorspace RGB
-	convert -quiet        \
-		"$2"              \
-		-interlace none   \
-		+dither           \
-		-resize 640x640\^ \
-		$opt              \
-		-strip            \
-		-define png:include-chunk=none   \
-		-define png:compression-filter=0 \
-		-define png:compression-level=9  \
-		"$3"
+	local format=$(identify  -format "%w %h %k"  "$2")
+	[ "$format" ] || return
+
+	local base=$(basename "$2")
+	local width  height  color
+	read -r  width  height  color  <<< "$format"
+
+	# manga are portrait only
+	if (( $width < $height )); then
+		local bpp=1
+		(( $1 == 6 )) && bpp=63
+		(( $1 == 8 )) && bpp=255
+
+		# linear RGB (gamma = 1.0)
+		# standard non-linear sRGB (gamma ≈ 2.2)
+		convert  -quiet      \
+			"$2"             \
+			-alpha      off  \
+			-resize     640x640\^ \
+			-colorspace sRGB \
+			+dither          \
+			-colors     $bpp \
+			-interlace  none \
+			-strip           \
+			-define png:include-chunk=none   \
+			-define png:compression-filter=0 \
+			-define png:compression-level=9  \
+			"$DIR_640"/"$base".png
+	else
+		# You can use "-extract" as alternative to 'file[size]',
+		# but the extract option must be before the input image.
+		convert  -quiet    \
+			"$2"           \
+			+repage        \
+			-format png    \
+			-crop   50%x100% \
+			+repage        \
+			"$DIR_WORK"/tmp-%d.png
+
+		# break landscape image into into portrait
+		# manga are right to left (21) order
+		mv -f "$DIR_WORK"/tmp-0.png   "$DIR_WORK"/"$base"-b.png
+		mv -f "$DIR_WORK"/tmp-1.png   "$DIR_WORK"/"$base"-a.png
+		color640  $1  "$DIR_WORK"/"$base"-a.png
+		color640  $1  "$DIR_WORK"/"$base"-b.png
+	fi
 }
 
 while [ "$1" ]; do
@@ -33,21 +67,36 @@ while [ "$1" ]; do
 	shift
 
 	if [ -f "$t1" ]; then
-		png64  8  "$t1"  "$t1".png
+		DIR_640='.'
+		color640  8  "$t1"
 	fi
+
 	if [ -d "$t1" ]; then
-		BAK="$PWD"
-		cd "$t1"
-
 		echo "[$#] $t1"
-		mkdir -p "$t1-64"
 
-		for img in ./*.*; do
-			png64  6  "$img"  "$t1-64"/"$img".png
+		DIR_640="$t1-64"
+		mkdir -p "$DIR_640"
+
+		for img in "$t1"/*.*; do
+			color640  6  "$img"
 			echo -n .
 		done
 
 		echo "done"
-		cd "$BAK"
 	fi
 done
+
+# clean up + free space
+if [ -d "$DIR_WORK" ]; then
+	rm -f  "$DIR_WORK"/*.png
+	rmdir  "$DIR_WORK"
+fi
+
+<<'////'
+| Feature | Linear RGB | Non-Linear sRGB |
+|---|---|---|
+| Scale | Proportional to physical light | Curved for human eye sensitivity |
+| Middle Gray (50% value) | 50% physical brightness | ~21.4% physical brightness |
+| Shadow detail (8-bit) | Poor (causes color banding) | High (smooth dark gradients) |
+| Primary Use | Resizing, blurring, 3D rendering | Screens, web browsers, JPEG/PNG files |
+////

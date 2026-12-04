@@ -34,13 +34,13 @@ while [ "$1" ]; do
 		[ "$mime" ] || continue
 
 		echo "[$#] $t1"
-		convert -quiet       \
-			"$t1"            \
-			+dither          \
-			$resize          \
-			-colors $color   \
-			-interlace none  \
-			-strip           \
+		convert  -quiet       \
+			"$t1"             \
+			$resize           \
+			+dither           \
+			-colors    $color \
+			-interlace none   \
+			-strip            \
 			-define png:include-chunk=none,trns \
 			-define png:compression-filter=0    \
 			-define png:compression-level=9     \

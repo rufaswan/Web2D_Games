@@ -143,10 +143,10 @@ while [ "$1" ]; do
 				echo "VIDEO_FILTER=$VIDEO_FILTER"
 
 				ffmpeg -y  -v 0   \
+					-ss  $seek \
 					-i   "$t1" \
 					$VIDEO_FILTER \
 					-an  -sn   \
-					-ss  $seek \
 					-t   5     \
 					-max_muxing_queue_size 2048 \
 					$TMP_MP4
