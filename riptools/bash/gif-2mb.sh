@@ -41,17 +41,19 @@ function optgif {
 			-fflags +bitexact -bitexact \
 			$TMP_GIF
 
-		local sz=$(wc -c < $TMP_GIF)
-		if (( $sz < $MAX_10_GIF && $sz > 1 )); then
+		local diff=$(( $MAX_16_GIF - $(stat -c%s $TMP_GIF) ))
+		if (( $diff < 0 )); then
+			echo "[$diff] result larger than original"
+
+			# scale  640 600 560 520 480 440 400 360 320 280 240 200 160 120 80 40 0
+			(( scale -= 40 ))
+			(( $scale < 144 )) && return
+		else
+			echo "[$diff] done"
 			mv -vf  $TMP_GIF  "$1".gif
 			touch  --reference="$1"  "$1".gif
 			return
 		fi
-		echo "[>2mb] $sz"
-
-		# scale  640 600 560 520 480 440 400 360 320 280 240 200 160 120 80 40 0
-		(( scale -= 40 ))
-		(( $scale < 144 )) && return
 	done
 }
 

@@ -735,14 +735,14 @@ Would you like me to write a looping decoder function matching this flat array s
 
 # ---
 
-The Sony PlayStation 1 (PSX) CPU (the LSI R3000A variant) is mostly a standard MIPS I core with two major hardware alterations: [1] (/goto?url=CAESXwHrOzAVGcIOAFMtp-S0HM47KcH2DuB3agSA8v0GrEy4r48NA90UxAk_d481zCqkanP1ktSddUDCyjr9lylKmfdeC8lvZ-oke8SNPzb3fVsYOQ8LybSYtw2wC0t1NkBi), [2] (/goto?url=CAESYAHrOzAVIoLOaY1C8yVZHI2j9gFIzGBquYzOC7ZujJ58JU1jkQlpYmfPUXJftahTw5AY4pxAS79b5-urh2HymtqBqGoBPZEoJr5u7Igp3TKzKlWW7uwGst6oOE8ae2vtxQ), [3] (/goto?url=CAESbgHrOzAVBpYZh6cuQV_-tfL4ukmn5y_bxKMOHAoRsPwPHC9k2lElD-0_P1q_g_erBHJlRWbXard3nznrgHLDXt8cGdxTjvokcrDPe2kwVih6IM8WV-jISLxYBDVymU6yutAukE6zyGz3n3iOLjc6)
+The Sony PlayStation 1 (PSX) CPU (the LSI R3000A variant) is mostly a standard MIPS I core with two major hardware alterations: [1] (https://jsgroth.dev/blog/posts/ps1-cpu/), [2] (https://www.chibiakumas.com/mips/psx.php), [3] (https://www.copetti.org/writings/consoles/playstation/)
 
 1. The FPU (Coprocessor 1) was completely removed (meaning instructions like lwc1, swc1, and add.s do not exist on a real PSX and will trap).
-2. A custom Geometry Transformation Engine (GTE) was wired in as Coprocessor 2 (COP2) to calculate 3D math and vector operations in hardware. [1] (/goto?url=CAESWwHrOzAVv-1Gehbvrcu30pJGp4n83zjb_kdO2l5qxTWzxPasAvuEzQj9RmVRs_H75Whs56nQ2JRxoHySNkins5x8rHFbwUXitja4I-A12Aq4ZLuVyJAw-ftAIn8), [2] (/goto?url=CAESgAEB6zswFVIPs8Wp71EY9ib7MJWTstvYrpBKwGwLnrvJ2Umlu7QT0hf_fCcmUF7CTiCbIRvSeMxHixRERHF1wAE6-4BH-LRkV7eSs5uaxT336RyNuXdZWo4333QDVt_WeNg2Aqx707ZM4FwCYpTEdP4-ekfU2io5_feKReIL6jNFqQ), [3] (/goto?url=CAESXwHrOzAVGcIOAFMtp-S0HM47KcH2DuB3agSA8v0GrEy4r48NA90UxAk_d481zCqkanP1ktSddUDCyjr9lylKmfdeC8lvZ-oke8SNPzb3fVsYOQ8LybSYtw2wC0t1NkBi)
+2. A custom Geometry Transformation Engine (GTE) was wired in as Coprocessor 2 (COP2) to calculate 3D math and vector operations in hardware. [1] (https://en.wikipedia.org/wiki/R3000), [2] (https://github.com/Kingcom/armips/blob/master/Archs/MIPS/MipsOpcodes.cpp), [3] (https://jsgroth.dev/blog/posts/ps1-cpu/)
 
-When writing your own disassembler, the GTE math functions use custom COP2 data operations. Instead of a fixed funct field, they utilize the entire lower 25 bits of the instruction as a function command block (cofun). [1] (/goto?url=CAEShwEB6zswFRqPAQnUbLECsfsuPafphUYmxD3MQHuZYiIfCgY1X73EDOQ_TcB4BpCB441YiwJOajeCXxLZSnIlSCLyNURCzNTrcInv_4DSTBKcORoBTbGiTCKhB3wnb4Aq2bXRYfufGYzObMDbFo8wMeAxvc4eavg0DRAGgPZMDTrI0KvYyHQHdOA)
+When writing your own disassembler, the GTE math functions use custom COP2 data operations. Instead of a fixed funct field, they utilize the entire lower 25 bits of the instruction as a function command block (cofun). [1] (https://archives.somnolescent.net/web/cammy_v1/games/everything_psx/r3000a.html)
 
-Here is the flat JSON delta dataset containing only the PSX-specific differences (the COP2 instructions and custom Load/Store variants) to merge with your standard MIPS I list. [1] (/goto?url=CAESgAEB6zswFVIPs8Wp71EY9ib7MJWTstvYrpBKwGwLnrvJ2Umlu7QT0hf_fCcmUF7CTiCbIRvSeMxHixRERHF1wAE6-4BH-LRkV7eSs5uaxT336RyNuXdZWo4333QDVt_WeNg2Aqx707ZM4FwCYpTEdP4-ekfU2io5_feKReIL6jNFqQ)
+Here is the flat JSON delta dataset containing only the PSX-specific differences (the COP2 instructions and custom Load/Store variants) to merge with your standard MIPS I list. [1] (https://github.com/Kingcom/armips/blob/master/Archs/MIPS/MipsOpcodes.cpp)
 
 psx_mips_delta.json
 
@@ -801,43 +801,43 @@ Use code with caution.
 
 Decoder Implementation Tip for PSX GTE Commands (cop2)
 
-For standard instructions, you match on opcode + funct or rt. For the PSX custom cop2 execution command: [1] (/goto?url=CAEShwEB6zswFRqPAQnUbLECsfsuPafphUYmxD3MQHuZYiIfCgY1X73EDOQ_TcB4BpCB441YiwJOajeCXxLZSnIlSCLyNURCzNTrcInv_4DSTBKcORoBTbGiTCKhB3wnb4Aq2bXRYfufGYzObMDbFo8wMeAxvc4eavg0DRAGgPZMDTrI0KvYyHQHdOA)
+For standard instructions, you match on opcode + funct or rt. For the PSX custom cop2 execution command: [1] (https://archives.somnolescent.net/web/cammy_v1/games/everything_psx/r3000a.html)
 
 1. If bits 31–26 equal 010010 (COP2):
 2. Check bit 25 (the 25th bit from the right, index 25).
 3. If bit 25 is 1, it is a hardware vector command execution (cop2). In your disassembler loop, you can immediately decode the lower 25 bits as a raw hexadecimal value representing the GTE calculation parameters (e.g., cop2 0x0180001 or standard PSX aliases like rtps, nclip, mvmva).
-4. If bit 25 is 0, fall back to checking the rs field to distinguish between mfc2, cfc2, mtc2, and ctc2. [1] (/goto?url=CAEShwEB6zswFRqPAQnUbLECsfsuPafphUYmxD3MQHuZYiIfCgY1X73EDOQ_TcB4BpCB441YiwJOajeCXxLZSnIlSCLyNURCzNTrcInv_4DSTBKcORoBTbGiTCKhB3wnb4Aq2bXRYfufGYzObMDbFo8wMeAxvc4eavg0DRAGgPZMDTrI0KvYyHQHdOA)
+4. If bit 25 is 0, fall back to checking the rs field to distinguish between mfc2, cfc2, mtc2, and ctc2. [1] (https://archives.somnolescent.net/web/cammy_v1/games/everything_psx/r3000a.html)
 
 Would you like a list of the individual sub-commands for the GTE command list (like RTPS, NCLIP, or AVSZ3) so your disassembler can print out the real geometric instruction names instead of a raw hex number?
 
 # ---
 
-Yes, that code snippet is highly descriptive and meaningful. It represents a classic PlayStation 1 (PSX) 3D lighting pipeline using the custom Geometry Transformation Engine (GTE, Coprocessor 2). [1] (/goto?url=CAESZwHrOzAVAzR-Rzq2E5Hd6DZufAvhZbnIncsgumzBS0nszoj_HF92fU5G30fUc5JD41K2Kf0YgUr0tizNyLeFBq8RAaTbIk2JswHN1AEaGrDMKEmROff1fl_21l_6AkTkjkOoGIZfxi0)
+Yes, that code snippet is highly descriptive and meaningful. It represents a classic PlayStation 1 (PSX) 3D lighting pipeline using the custom Geometry Transformation Engine (GTE, Coprocessor 2). [1] (https://en.wikipedia.org/wiki/MIPS_architecture)
 
-Instead of a generic number, cop2 0x190003D translates exactly to gpf0 (or General Purpose Interpolation). [1] (/goto?url=CAESZQHrOzAV0qJzpd2PmLYF_gmpUra9boQ06CShYw8LLrELi_tKYsqNx4quzDx8CkP_sJTWsHfgFw8-FxV0BcC4P7VLU6Z9qXW_X8jQsNj13Jqh87lSqiurPRgUF9QG9l_U4jTC0pN0)
+Instead of a generic number, cop2 0x190003D translates exactly to gpf0 (or General Purpose Interpolation). [1] (https://www.scribd.com/document/117911963/psx)
 
 What it actually means (Behind the Scenes)
 
-This block of code is doing Color / Gouraud Shading interpolation for a 3D vertex: [1] (/goto?url=CAESbgHrOzAVb_-u6HKgxHDR_qzVW4tULKW42-iOwl9rPROHM03iOQpCjZuvJkF8p3mzkjW4vzCWTrqPLWweShU-lhX5S6gChopRwNjOMNYo-zOgzvwCcHUHac_z0-GGW7rUAdgJf1-jyzrqqogrts5d)
+This block of code is doing Color / Gouraud Shading interpolation for a 3D vertex: [1] (https://problemkaputt.de/psxspx-gte-opcode-summary.htm)
 
 1. gpf0 (cop2 0x190003D): The GTE calculates a color interpolation between the background color matrix, lighting vectors, and the current primitive color. It completes this math in exactly 5 hardware cycles.
 2. mfc2 $t0, $25: While the CPU was waiting or immediately after, it extracts the newly calculated Red color component out of GTE Data Register 25 (RGB0).
 3. mfc2 $t1, $26: Extracts the Green color component out of GTE Data Register 26 (RGB1).
-4. mfc2 $t2, $27: Extracts the Blue color component out of GTE Data Register 27 (RGB2). [1] (/goto?url=CAESaAHrOzAViuPB0oWGf9we1CyrWgnwfUFNHkUqNa1pzxM2X5I-JsPVymvfIc7ZdkaGQYZoDFYG4IJRva-87-Qe5U0ShnuPhiqkuKxyxiTwFJ5VbdyGHPibMvqycIG-F-cG0gaEs_aRbusl), [2] (/goto?url=CAEShAEB6zswFQo9tU9HOq5bVmAzFFJTZYItM5veOBFVI5EO8sKtheEsH36BqO1UokLt59NifGNLNgH3v9BxLFDF_QXauGFiDnc_Lnm14tyr5kK4WUXuOWgkFj5AQabCoI-h_U5X2BQqQhrJ1Mc8tjYplX2nuXwIs6grPM0m-AH0IoF-fQ4T8Xo), [3] (/goto?url=CAESZQHrOzAV0qJzpd2PmLYF_gmpUra9boQ06CShYw8LLrELi_tKYsqNx4quzDx8CkP_sJTWsHfgFw8-FxV0BcC4P7VLU6Z9qXW_X8jQsNj13Jqh87lSqiurPRgUF9QG9l_U4jTC0pN0), [4] (/goto?url=CAESbgHrOzAVb_-u6HKgxHDR_qzVW4tULKW42-iOwl9rPROHM03iOQpCjZuvJkF8p3mzkjW4vzCWTrqPLWweShU-lhX5S6gChopRwNjOMNYo-zOgzvwCcHUHac_z0-GGW7rUAdgJf1-jyzrqqogrts5d), [5] (/goto?url=CAESaQHrOzAVtVnj7tDlzlzcvFXzAqWsbq1_dPeVmO0OdkTmOj0ElWAD87TEIxBXYizY3fY-JdzJPSoiBYogTVo28h2lnLwEpMqqo9YP6ba95bmu2DPU6ZR1LFQNRt6RxZ-fc9sKfPvxvrTksw)
+4. mfc2 $t2, $27: Extracts the Blue color component out of GTE Data Register 27 (RGB2). [1] (https://problemkaputt.de/psxspx-gte-overview.htm), [2] (https://problemkaputt.de/psxspx-gte-general-purpose-calculation-commands.htm), [3] (https://www.scribd.com/document/117911963/psx), [4] (https://problemkaputt.de/psxspx-gte-opcode-summary.htm), [5] (https://problemkaputt.de/psxspx-gte-registers.htm)
 
 By fetching these to $t0, $t1, and $t2, the game engine can pack them together and send them to the PSX GPU to draw a shaded polygon primitive.
 
 Decoupling 0x190003D for your Disassembler
 
-When decoding a cop2 instruction (where opcode is 010010 and bit 25 is 1), the remaining 25 bits handle internal options: [1] (/goto?url=CAESaAHrOzAViuPB0oWGf9we1CyrWgnwfUFNHkUqNa1pzxM2X5I-JsPVymvfIc7ZdkaGQYZoDFYG4IJRva-87-Qe5U0ShnuPhiqkuKxyxiTwFJ5VbdyGHPibMvqycIG-F-cG0gaEs_aRbusl)
+When decoding a cop2 instruction (where opcode is 010010 and bit 25 is 1), the remaining 25 bits handle internal options: [1] (https://problemkaputt.de/psxspx-gte-overview.htm)
 
 * Bits 0-5 (Real Opcode): 0x3D (which maps to GPF, General Purpose Interpolation).
-* Bit 19 (Shift Fraction sf): If this bit is 1, the GTE scales the output coordinates down (sf=1). If it is 0, it doesn't (sf=0). Hence why 0x190003D has the 0 suffix (gpf0). [1] (/goto?url=CAESaAHrOzAViuPB0oWGf9we1CyrWgnwfUFNHkUqNa1pzxM2X5I-JsPVymvfIc7ZdkaGQYZoDFYG4IJRva-87-Qe5U0ShnuPhiqkuKxyxiTwFJ5VbdyGHPibMvqycIG-F-cG0gaEs_aRbusl), [2] (/goto?url=CAESbgHrOzAVb_-u6HKgxHDR_qzVW4tULKW42-iOwl9rPROHM03iOQpCjZuvJkF8p3mzkjW4vzCWTrqPLWweShU-lhX5S6gChopRwNjOMNYo-zOgzvwCcHUHac_z0-GGW7rUAdgJf1-jyzrqqogrts5d), [3] (/goto?url=CAESZQHrOzAV0qJzpd2PmLYF_gmpUra9boQ06CShYw8LLrELi_tKYsqNx4quzDx8CkP_sJTWsHfgFw8-FxV0BcC4P7VLU6Z9qXW_X8jQsNj13Jqh87lSqiurPRgUF9QG9l_U4jTC0pN0)
+* Bit 19 (Shift Fraction sf): If this bit is 1, the GTE scales the output coordinates down (sf=1). If it is 0, it doesn't (sf=0). Hence why 0x190003D has the 0 suffix (gpf0). [1] (https://problemkaputt.de/psxspx-gte-overview.htm), [2] (https://problemkaputt.de/psxspx-gte-opcode-summary.htm), [3] (https://www.scribd.com/document/117911963/psx)
 
 Extended PSX cop2 Command List
 
-If you want to render beautiful, descriptive names instead of long hex values, you can catch any instruction where (inst & 0xFE000000) == 0x4A000000 (cop2 execution commands) and check its lowest bits: [1] (/goto?url=CAESaAHrOzAViuPB0oWGf9we1CyrWgnwfUFNHkUqNa1pzxM2X5I-JsPVymvfIc7ZdkaGQYZoDFYG4IJRva-87-Qe5U0ShnuPhiqkuKxyxiTwFJ5VbdyGHPibMvqycIG-F-cG0gaEs_aRbusl)
-To map cop2 instructions in your disassembler, you can decode common base opcodes such as rtps (0x01, single vertex transform), nclip (0x06, normal clipping), mvmva (0x12, matrix/vector math), rtpt (0x30, triple vertex transform), and gpf / gpl (0x3D / 0x3E, interpolation), alongside depth-cueing and color-normal commands like dpcs, ncds, and ncct. You can find the full list of sub-opcodes and their respective meanings in the referenced documentation. [1] (/goto?url=CAEShAEB6zswFQo9tU9HOq5bVmAzFFJTZYItM5veOBFVI5EO8sKtheEsH36BqO1UokLt59NifGNLNgH3v9BxLFDF_QXauGFiDnc_Lnm14tyr5kK4WUXuOWgkFj5AQabCoI-h_U5X2BQqQhrJ1Mc8tjYplX2nuXwIs6grPM0m-AH0IoF-fQ4T8Xo), [2] (/goto?url=CAESfwHrOzAV2dPcwGVOUfq2P5B79GFqlyWqZns81DT82HDOC3-t9KSJqsixna4PHSpqs7CbDhR2LVJDYCsmp1ecw4fkGziDgpmettqJy-UPpWRLw4jcqXigz0vZJ3eMq_UtbgNKKg6VCskbvccKN1NC-hfL_bFDVkAlJuOyVzN06bI), [3] (/goto?url=CAESXQHrOzAVs5dtARrrmUJIqzTYBlN5ZSSE9OIrPtvOc5nuaeP6VVBiqDjXvvqA2XxTGOyrvqLYrxIOML87cjbwLwlsPnmZsAfx9TPIjeMfGPNDcyYNUVJYFbp6h_kySw), [4] (/goto?url=CAESbgHrOzAVb_-u6HKgxHDR_qzVW4tULKW42-iOwl9rPROHM03iOQpCjZuvJkF8p3mzkjW4vzCWTrqPLWweShU-lhX5S6gChopRwNjOMNYo-zOgzvwCcHUHac_z0-GGW7rUAdgJf1-jyzrqqogrts5d), [5] (/goto?url=CAESaAHrOzAViuPB0oWGf9we1CyrWgnwfUFNHkUqNa1pzxM2X5I-JsPVymvfIc7ZdkaGQYZoDFYG4IJRva-87-Qe5U0ShnuPhiqkuKxyxiTwFJ5VbdyGHPibMvqycIG-F-cG0gaEs_aRbusl)
+If you want to render beautiful, descriptive names instead of long hex values, you can catch any instruction where (inst & 0xFE000000) == 0x4A000000 (cop2 execution commands) and check its lowest bits: [1] (https://problemkaputt.de/psxspx-gte-overview.htm)
+To map cop2 instructions in your disassembler, you can decode common base opcodes such as rtps (0x01, single vertex transform), nclip (0x06, normal clipping), mvmva (0x12, matrix/vector math), rtpt (0x30, triple vertex transform), and gpf / gpl (0x3D / 0x3E, interpolation), alongside depth-cueing and color-normal commands like dpcs, ncds, and ncct. You can find the full list of sub-opcodes and their respective meanings in the referenced documentation. [1] (https://problemkaputt.de/psxspx-gte-general-purpose-calculation-commands.htm), [2] (https://problemkaputt.de/psxspx-gte-coordinate-calculation-commands.htm), [3] (https://github.com/emu-russia/GTETest), [4] (https://problemkaputt.de/psxspx-gte-opcode-summary.htm), [5] (https://problemkaputt.de/psxspx-gte-overview.htm)
 
 Would you like me to format this as a supplementary JSON snippet containing these specific sub-opcode parameters so your code can map cop2 immediates cleanly?
 
@@ -1620,18 +1620,18 @@ Would you like me to build out the standard mips_fpu_cop1 floating point delta p
 
 # ---
 
-Yes, absolutely! The PS2 MMI (Multimedia Instructions) are reached entirely by opcodes right on the main CPU. They are not run separately like the SPU (Sound Processor) or IOP. [1] (/goto?url=CAESXAHrOzAVQbykXcOjS_6bNwLZq6OVvSspniVZoPO76f0UFPintwl3G8TOrUt-me9D_Ms8Gs5IiA2xyQSTBxtLdEkHR0S1W-NN-04nxl6MB-75MKMtW4ufRyBhEwZz), [2] (/goto?url=CAEScAHrOzAVXA0q9C7j7xeyguuzGygPZANNe0mOqbRgZWQLHXLO068aMYy3_XsKYP6QwgzybHOD585ur_2YMilMcLVmpx-xyId2pqRqVvAJT-_I8EyV_uVJUBBpPbobzRlAnz71eSGT_5MuW6VUqzNy13E), [3] (/goto?url=CAESegHrOzAVX-RJO9b9JJmeqwOC3_DNafzcpxbfnpimY5bA0QQe6g5uiRonwfU6OfoadnCVkyN1fQRlDITGKf_g3kANWiBGuqr4Ll5U7JFbyWMZV_02w061rzZjyWYEmGJorbuF5PQBiZZW0EABuM4h7VsyAfbYniYkaWX5)
+Yes, absolutely! The PS2 MMI (Multimedia Instructions) are reached entirely by opcodes right on the main CPU. They are not run separately like the SPU (Sound Processor) or IOP. [1] (https://psi-rockin.github.io/ps2tek/), [2] (https://www.copetti.org/writings/consoles/playstation-2/), [3] (https://www.scribd.com/document/34083798/Programming-Playstation-2)
 
-Instead, the PS2’s main CPU (the Emotion Engine R5900) was specifically designed by Sony and Toshiba with a modified 128-bit integer architecture. The 32 general-purpose registers ($v0, $t0, $sp, etc.) are actually 128 bits wide on a real PS2. [1] (/goto?url=CAESegHrOzAVX-RJO9b9JJmeqwOC3_DNafzcpxbfnpimY5bA0QQe6g5uiRonwfU6OfoadnCVkyN1fQRlDITGKf_g3kANWiBGuqr4Ll5U7JFbyWMZV_02w061rzZjyWYEmGJorbuF5PQBiZZW0EABuM4h7VsyAfbYniYkaWX5), [2] (/goto?url=CAESiQEB6zswFUZyzWS4rScA6Bmqnn3p1BTLopoQpPGdB3qw7lRMQW7DwMtrR2r57qOLLx4Qo27akzVo6JRYFkPS20ktjzUKR8fQrDUVzqUy2G8kJDPWBrLWcEnb_01F1eWMp46CYPsy6giRABsbmVV8RCE3Ce_koyU9FCSscP1oBeTUn__ifuifjJMguw), [3] (/goto?url=CAESfgHrOzAVgnmbpqNpgFUzJuUc7ZWsAMHzm4CbbXnhOX2hFGe9Mg3a4Gx_KpVQ6WJ372RaFJGnVf4WhMBcAc7K3TQsQNz3MfmreEcxzEQosPCxxQQXntuz2KzpFNkL-Zq56cxUwKm5KwAso4W1q0xh4YQkaJGMDntcUro25X_zXQ)
+Instead, the PS2’s main CPU (the Emotion Engine R5900) was specifically designed by Sony and Toshiba with a modified 128-bit integer architecture. The 32 general-purpose registers ($v0, $t0, $sp, etc.) are actually 128 bits wide on a real PS2. [1] (https://www.scribd.com/document/34083798/Programming-Playstation-2), [2] (https://ultimatepopculture.fandom.com/wiki/PlayStation_2_technical_specifications), [3] (https://lukasz.dk/playstation-2-programming/an-introduction-to-ps2dev/)
 
-Because they run natively on the CPU's execution pipelines, every MMI instruction is encoded as a standard 32-bit int32 machine word. They belong exactly in your ps2_ee_delta.json opcode array! [1] (/goto?url=CAESdAHrOzAVK1Qv-mzeQ0d_2h6Gx7ffXTRxLNA63S9NS9LNYa_Zl_dTzjY7AD1IKNrlkQcrXQIUuyJE1R1AhFotiUsp6M-cv0IzY3nOLRLRSiHyCemTVRj7ZrAN2DEOL8TcBCP0msywq5slmTWTXLQuaK1x7ICk), [2] (/goto?url=CAEScAHrOzAVXA0q9C7j7xeyguuzGygPZANNe0mOqbRgZWQLHXLO068aMYy3_XsKYP6QwgzybHOD585ur_2YMilMcLVmpx-xyId2pqRqVvAJT-_I8EyV_uVJUBBpPbobzRlAnz71eSGT_5MuW6VUqzNy13E), [3] (/goto?url=CAESiQEB6zswFUZyzWS4rScA6Bmqnn3p1BTLopoQpPGdB3qw7lRMQW7DwMtrR2r57qOLLx4Qo27akzVo6JRYFkPS20ktjzUKR8fQrDUVzqUy2G8kJDPWBrLWcEnb_01F1eWMp46CYPsy6giRABsbmVV8RCE3Ce_koyU9FCSscP1oBeTUn__ifuifjJMguw)
+Because they run natively on the CPU's execution pipelines, every MMI instruction is encoded as a standard 32-bit int32 machine word. They belong exactly in your ps2_ee_delta.json opcode array! [1] (https://github.com/ninjadynamics/PS2Docs/blob/main/README.md), [2] (https://www.copetti.org/writings/consoles/playstation-2/), [3] (https://ultimatepopculture.fandom.com/wiki/PlayStation_2_technical_specifications)
 
 How the MMI Opcode Mapping Works
 
 The Emotion Engine routes these special SIMD operations using a dedicated primary opcode block:
 
-1. The Gatekeeper Opcode (011100): Whenever the CPU hits a machine instruction starting with the 6-bit opcode 011100, it immediately branches its decoder logic into the MMI Extension Engine. [1] (/goto?url=CAESiQEB6zswFUZyzWS4rScA6Bmqnn3p1BTLopoQpPGdB3qw7lRMQW7DwMtrR2r57qOLLx4Qo27akzVo6JRYFkPS20ktjzUKR8fQrDUVzqUy2G8kJDPWBrLWcEnb_01F1eWMp46CYPsy6giRABsbmVV8RCE3Ce_koyU9FCSscP1oBeTUn__ifuifjJMguw)
-2. The funct (or field) Routing: Once inside the 011100 block, it reads secondary bitfields in the instruction (usually the lowest 6 bits) to execute things like 128-bit parallel byte adds (paddb), halfword multiplies (pmulth), or register data copies (pcpyld). [1] (/goto?url=CAESgQEB6zswFZSd_yj6DMyPmwRr55ZIjxffAFQuZhzrinbdk9Ijwkl6vPyqc6n3t8RJLf8JXxhO16MbEdDFc3DsvbHYCRFUDSqGcph2ER66ZyhQoIRIMEqG8bOlInL5QMzIZtrD0tTqi7TFgqiVECIpYsqWGUS1OjfhG__ghhjt8cXprLY), [2] (/goto?url=CAESiQEB6zswFUZyzWS4rScA6Bmqnn3p1BTLopoQpPGdB3qw7lRMQW7DwMtrR2r57qOLLx4Qo27akzVo6JRYFkPS20ktjzUKR8fQrDUVzqUy2G8kJDPWBrLWcEnb_01F1eWMp46CYPsy6giRABsbmVV8RCE3Ce_koyU9FCSscP1oBeTUn__ifuifjJMguw)
+1. The Gatekeeper Opcode (011100): Whenever the CPU hits a machine instruction starting with the 6-bit opcode 011100, it immediately branches its decoder logic into the MMI Extension Engine. [1] (https://ultimatepopculture.fandom.com/wiki/PlayStation_2_technical_specifications)
+2. The funct (or field) Routing: Once inside the 011100 block, it reads secondary bitfields in the instruction (usually the lowest 6 bits) to execute things like 128-bit parallel byte adds (paddb), halfword multiplies (pmulth), or register data copies (pcpyld). [1] (https://www.psx-place.com/threads/fun-with-the-ee-mmi-instructions.28383/), [2] (https://ultimatepopculture.fandom.com/wiki/PlayStation_2_technical_specifications)
 
 So your architectural design scales perfectly. You don't need a separate loop or thread execution handler for the MMI layer; it simply registers as a standard branch layout under opcode 011100 inside your flat table parser tree.
 
@@ -1648,7 +1648,7 @@ To keep your disassembler blueprint accurate, here is how the PS2 components act
 | IOP (I/O Processor) | NO | Separate physical chip (an old PSX CPU core) that handles DVD and controller pads. |
 | SPU2 (Sound Processor) | NO | Separate physical hardware dedicated strictly to audio rendering loops. |
 
-Would you like me to expand the ps2_ee_delta.json file to include the full list of all 107 structural MMI instructions (including parallel shift, bit-interleaving, and packed saturation math) so your PS2 disassembler layer is complete? [1] (/goto?url=CAESZAHrOzAVIxIB34_kKUzWMAbI-w5qZkZnvPZJj2FwkdIfV2vUJSbZAVfPZTMNRZ0ia_E96uMIhSkBe2yBgvpshv7MajZNAZr30q9FWy7qIRiHgvCgKzVjvqgx5b7y3gJUME9W6FQ), [2] (/goto?url=CAESiQEB6zswFUZyzWS4rScA6Bmqnn3p1BTLopoQpPGdB3qw7lRMQW7DwMtrR2r57qOLLx4Qo27akzVo6JRYFkPS20ktjzUKR8fQrDUVzqUy2G8kJDPWBrLWcEnb_01F1eWMp46CYPsy6giRABsbmVV8RCE3Ce_koyU9FCSscP1oBeTUn__ifuifjJMguw)
+Would you like me to expand the ps2_ee_delta.json file to include the full list of all 107 structural MMI instructions (including parallel shift, bit-interleaving, and packed saturation math) so your PS2 disassembler layer is complete? [1] (https://www.psdevwiki.com/ps2/Emotion_Engine), [2] (https://ultimatepopculture.fandom.com/wiki/PlayStation_2_technical_specifications)
 
 # ---
 
@@ -1661,13 +1661,13 @@ Our core inheritance framework stacks nicely, but reviewing the architectures re
 * PSX Audit: We successfully added the Coprocessor 2 (GTE) instructions. However, we forgot to completely strip out Coprocessor 1 (FPU) instructions from the Base MIPS I class (lwc1 and swc1). The PSX will physically crash or trap if those are run. Ensure your PSX final profile explicitly flags or removes them.
 * PSP Audit: The base PSP list we created earlier missed the MIPS II Exception Link traps (tge, tlt, teq, tne) which are part of the core MIPS II pipeline.
 * N64 Audit: The N64 main CPU uses strict, standard MIPS III (R4300i). We missed the standard hardware Floating Point Unit (COP1) instructions (add.s, sub.d, c.eq.s, etc.) [2.1]. For a true N64 profile, those need to be appended.
-* PS2 Audit: The Emotion Engine is built on MIPS III but features several proprietary anomalies. Beyond the standard MMI array, Sony removed all 64-bit hardware floating-point instructions (COP1 double-precision add.d, sub.d, ldc1, sdc1 are entirely absent) [2.2] and replaced them with specialized single-precision parallel macros (adda.s, mula.s). [1] (/goto?url=CAESWwHrOzAVpa6TDo7l1p1cDYA-SOHIjOOsHIV5fCfTWLgWFYX_nPwLWTbHHPDR_-LEuSDbPV9SmY1jhHSGCXyO4el9zpkfKf7s-BNZYQ5EspT7IZAr2Hb2_7wNSv0)
+* PS2 Audit: The Emotion Engine is built on MIPS III but features several proprietary anomalies. Beyond the standard MMI array, Sony removed all 64-bit hardware floating-point instructions (COP1 double-precision add.d, sub.d, ldc1, sdc1 are entirely absent) [2.2] and replaced them with specialized single-precision parallel macros (adda.s, mula.s). [1] (https://gamehacking.org/library/166)
 
 2. The Complete PS2 EE MMI Vector Opcode Array
 
-Below is the definitive, comprehensive 1-line-per-opcode PS2 Multimedia Extension (MMI) dataset. Every instruction here runs natively on the main CPU pipeline under the master gatekeeper opcode: "011100". [1] (/goto?url=CAESdAHrOzAVx2LsdVbswFVOwiNY41q0sNqyq2TxB3L94c5a0okEC4E_9DiOk9mHOAXD7UWdG55rMj3uqRRPQmkbwusSr39MixQwnfzTYsTtpe4CiKbJUY5XSXY-Ux6iCuwajMLhWsrw6Fw6gKeqCHGVozmhusxU), [2] (/goto?url=CAESWwHrOzAVpa6TDo7l1p1cDYA-SOHIjOOsHIV5fCfTWLgWFYX_nPwLWTbHHPDR_-LEuSDbPV9SmY1jhHSGCXyO4el9zpkfKf7s-BNZYQ5EspT7IZAr2Hb2_7wNSv0)
+Below is the definitive, comprehensive 1-line-per-opcode PS2 Multimedia Extension (MMI) dataset. Every instruction here runs natively on the main CPU pipeline under the master gatekeeper opcode: "011100". [1] (https://github.com/ninjadynamics/PS2Docs/blob/main/README.md), [2] (https://gamehacking.org/library/166)
 
-They are organized by their secondary instruction sub-functions (funct or lower bit layouts) for simple, flat routing. [1] (/goto?url=CAESdwHrOzAV24nlAP_CkMsghR-IZEsrKSkjuaVY2wWY4By4vJh2TgNc3pJI5FuGE-L2LcHIMrz_7Zqm65ietsmu0X6fQSy0OUhyqg1h7wg08gk5qeqbVpCxIwKbPzdUiJgDF5BiWolBNdYSQ1UVN-zCZfDk9pcsC2bI)
+They are organized by their secondary instruction sub-functions (funct or lower bit layouts) for simple, flat routing. [1] (https://en.wikibooks.org/wiki/MIPS_Assembly/Instruction_Formats)
 
 ```json
 [
@@ -1742,7 +1742,7 @@ When parsing your code block, if you hit an instruction where opcode == "011100"
 
 1. Isolate the lowest 6 bits (funct).
 2. Look up the definition directly inside this array.
-3. Keep in mind that for instructions like psllh or psrlw, the shift amount (sa) is parsed from bits 6–10, exactly like standard MIPS I R-type shift operations. [1] (/goto?url=CAESdwHrOzAV24nlAP_CkMsghR-IZEsrKSkjuaVY2wWY4By4vJh2TgNc3pJI5FuGE-L2LcHIMrz_7Zqm65ietsmu0X6fQSy0OUhyqg1h7wg08gk5qeqbVpCxIwKbPzdUiJgDF5BiWolBNdYSQ1UVN-zCZfDk9pcsC2bI)
+3. Keep in mind that for instructions like psllh or psrlw, the shift amount (sa) is parsed from bits 6–10, exactly like standard MIPS I R-type shift operations. [1] (https://en.wikibooks.org/wiki/MIPS_Assembly/Instruction_Formats)
 
 Would you like the standalone MIPS FPU (Coprocessor 1) array to complete your platform variations, or are you ready to write the main JSON loader loop?
 
@@ -1794,9 +1794,9 @@ As you organize your archive, would you like me to provide a clean Markdown tabl
 
 # ---
 
-The Nintendo 64 is the most prominent video game console that uses a MIPS processor configured in big-endian mode. [1] (/goto?url=CAESfQHrOzAVjvFJ3i2EGwmGgVmfP8yYZ-EowMwi2MCqOkncxI3nNlodz73Z-7J0e14RFwYZqXzO_oBxStzju8bugEEpWb5U-tJaUoeUJLbZ-T3aAaGASrimPlt_jFy2pfUb_lzLIOBW8T_bz4nErea1wto86VIqPI-ZTkUQiQWe), [2] (/goto?url=CAESeQHrOzAVlTlE58xrNi5AR6KPrja52R9IxzxA9qk0aFfaziybMI4EUdPBTrwOh6nONaLCWjTMpiI5Nsi8LEfmyHIQHqQVgEanpPO8iTvN_alwpkziOYSzhEnbe1hqMTN89b9_QGo7CVngYwZOZcpk5POKWyJWNK3wWCE)
+The Nintendo 64 is the most prominent video game console that uses a MIPS processor configured in big-endian mode. [1] (https://en.wikipedia.org/wiki/Category:MIPS-based_video_game_consoles), [2] (https://academickids.com/encyclopedia/index.php/MIPS_architecture)
 
-While the MIPS architecture itself is bi-endian (capable of hardware-switching between little-endian and big-endian), console manufacturers hardwired the endianness layout to suit their system designs. [1] (/goto?url=CAESkAEB6zswFeN1dZ5l3igPY8c_Wsf57D_RVQmrKYzhN7vqaqzB48YBBmh3IY06crsfOvRJIWFhDS4CQryVfJhPCtNr1vjOixcvXfUoQ2wiqcx9Jv_si9dTSTB54oQSSZwrovCn7X0RFyQTzeWvkWdoQyPm2JSOxHrB34P2ZJKOaRDH0EvwEAlCTPGyknpnOuuKI2I), [2] (/goto?url=CAESwAEB6zswFWG-GJPtZzEpPcKKnG38HqonwKaWInVxt14CzhtM--qhrgjhEwT2vMByRP0RT0TOa4EXAtXc_jo9agwvS_j7Fsda3grH3IyBbvLL-e9UwYRc0XfSXG2LUgupJiBymX6VI_VjcASS2pojiVLxeeCOgOg5RVfSjkbD2CjMvoG6M4nKu3VceaHMexpBCkDVXhij-43NUNT9096wjAh5btY9x_LL0fKFsGOcnMm4mphoKZ7fJQshPMkPZsgFCM4)
+While the MIPS architecture itself is bi-endian (capable of hardware-switching between little-endian and big-endian), console manufacturers hardwired the endianness layout to suit their system designs. [1] (https://stackoverflow.com/questions/46533430/is-mars-mips-simulator-big-or-little-endian), [2] (https://aviparshan.medium.com/mips-and-the-little-endians-tips-and-an-faq-to-help-ace-your-computer-architecture-class-and-843c4f044813)
 
 Here is how the major MIPS-powered home consoles and handhelds interpret a 32-bit integer (int32) in assembly:
 
@@ -1808,15 +1808,15 @@ Powered by the 64-bit NEC VR4300 CPU (based on MIPS III). Nintendo configured th
 
 iQue Player (https://www.google.com/search?kgmid=%2Fm%2F04640p&q=iQue+Player)
 
-A localized Chinese home console version of the Nintendo 64 integrated into a controller, using a MIPS-based SoC that retains the identical big-endian architecture. [1] (/goto?url=CAESaAHrOzAV03EgdY7ZE7QJhyEBxPLSNLJukpU8YTQTBbvc9XkhdIVvGFqpo9dBYEHzSrPOCWt3hmVLQyoASjeG6_XkuKzG7anFcU6tdpF2jU95RQjmGy-lCWfdtaVb_t5jdKJ2knxN3aSk), [2] (/goto?url=CAESYwHrOzAVqfAAKvzky-3PaOpi1ufTuRwI9yr__HtPy1HW6dscen6Zn-vHjKQKvmB8MCKhbbLncHlgyiyB66IiHMB8BiEOpwWcQuxF4Z3oGZPd3PI3_JKrd_XWmXV7S3jPnnDJ-Q), [3] (/goto?url=CAESfwHrOzAVq1CGArS181CDEu9uAP-Z-l2DG2HoAvughxax4QN0T1UTNnvkTO4YsHd5CKE4AL4nba25kTXhp7i9MaOUK7wK-6-Kt4CPXy3CR5VCMoOq92frAgA4KzGUhOHLhFBV-WUlQqVUnFlBg7HL8YsqPzSnuF0ImXqQHJCXRZU), [4] (/goto?url=CAESeQHrOzAVlTlE58xrNi5AR6KPrja52R9IxzxA9qk0aFfaziybMI4EUdPBTrwOh6nONaLCWjTMpiI5Nsi8LEfmyHIQHqQVgEanpPO8iTvN_alwpkziOYSzhEnbe1hqMTN89b9_QGo7CVngYwZOZcpk5POKWyJWNK3wWCE), [5] (/goto?url=CAESfQHrOzAVjvFJ3i2EGwmGgVmfP8yYZ-EowMwi2MCqOkncxI3nNlodz73Z-7J0e14RFwYZqXzO_oBxStzju8bugEEpWb5U-tJaUoeUJLbZ-T3aAaGASrimPlt_jFy2pfUb_lzLIOBW8T_bz4nErea1wto86VIqPI-ZTkUQiQWe)
+A localized Chinese home console version of the Nintendo 64 integrated into a controller, using a MIPS-based SoC that retains the identical big-endian architecture. [1] (https://www.youtube.com/watch?v=elXw_w93fsU&t=35), [2] (https://www.youtube.com/watch?v=fMRspZ6SV20), [3] (https://faculty.kfupm.edu.sa/ICS/raharja/ics233071/ics233_071_lab-2.pdf), [4] (https://academickids.com/encyclopedia/index.php/MIPS_architecture), [5] (https://en.wikipedia.org/wiki/Category:MIPS-based_video_game_consoles)
 
 🔵 Little-Endian MIPS Systems (For Comparison)
 
-Virtually all other mainstream MIPS-based gaming hardware opted for little-endian mode, placing the least significant byte (LSB) at the lowest memory address: [1] (/goto?url=CAESfwHrOzAVq1CGArS181CDEu9uAP-Z-l2DG2HoAvughxax4QN0T1UTNnvkTO4YsHd5CKE4AL4nba25kTXhp7i9MaOUK7wK-6-Kt4CPXy3CR5VCMoOq92frAgA4KzGUhOHLhFBV-WUlQqVUnFlBg7HL8YsqPzSnuF0ImXqQHJCXRZU)
+Virtually all other mainstream MIPS-based gaming hardware opted for little-endian mode, placing the least significant byte (LSB) at the lowest memory address: [1] (https://faculty.kfupm.edu.sa/ICS/raharja/ics233071/ics233_071_lab-2.pdf)
 
-* Sony PlayStation 1 (PSX): Uses the LSI R3000A-compatible "Geometry Transformation Engine" CPU (MIPS I), which runs in little-endian mode. [1] (/goto?url=CAEScgHrOzAV73thtiMi3FouTRCjW29OGkjptmDD66TZeecDkMX7NdxG4FA1C6JlkUzYn6CitXJ0mryGuclAg7WocunNBO1Gzrb_1UJaX5dxKe0344GfVkswYZqb_5bAiM-gTpRfJiW_Mb9EU_TG4HaPlZw0cw), [2] (/goto?url=CAESdAHrOzAVwpNCykqRRfRDpTe2mq4d3XTIuPlxsDtY9xiThAAPpEUppf8L9FAOCqrPuGS7Z3Qm5gdx_jHTwgfreE_ewr8RmnG10BHRNODzfgkeotHoA0i0mEL_qr6wZBmvNZokIua2_SPvnp1S8fDvoWjHCvqc)
-* Sony PlayStation 2: Powered by the 64-bit "Emotion Engine" (Toshiba R5900 core, MIPS III/IV hybrid), configured in little-endian mode. [1] (/goto?url=CAESZwHrOzAVouEnW-QzbLg3P_4I-dxmKR7G3t6iDp3sZHWtrBPKeO7pln72HEIAMuRtyndKetUFOmxY-iyTvrvv4CUcMrK-Pfk3N_mV0vVm-WKNAXWe9PQP_FF8TGL1RYX2GgscTIHjBFA)
-* Sony PlayStation Portable (PSP): Employs two MIPS32 R4000-based cores, both hardwired in little-endian mode. [1] (/goto?url=CAESfQHrOzAVjvFJ3i2EGwmGgVmfP8yYZ-EowMwi2MCqOkncxI3nNlodz73Z-7J0e14RFwYZqXzO_oBxStzju8bugEEpWb5U-tJaUoeUJLbZ-T3aAaGASrimPlt_jFy2pfUb_lzLIOBW8T_bz4nErea1wto86VIqPI-ZTkUQiQWe)
-* MIPS Handheld Clones / Emulators: Retro handheld devices (like the Data Frog SF2000, Dingoo A320, or GCW Zero) that utilize Ingenic or Hi-Chip MIPS24KEc microprocessors run on Linux ecosystem branches built natively for little-endian MIPS (mipsel). [1] (/goto?url=CAESfQHrOzAVjvFJ3i2EGwmGgVmfP8yYZ-EowMwi2MCqOkncxI3nNlodz73Z-7J0e14RFwYZqXzO_oBxStzju8bugEEpWb5U-tJaUoeUJLbZ-T3aAaGASrimPlt_jFy2pfUb_lzLIOBW8T_bz4nErea1wto86VIqPI-ZTkUQiQWe), [2] (/goto?url=CAESfQHrOzAVivmO3BxL54RlgCYChdfvawEGi1MD2TCrleHJbj4RB6-mJSCLvmatWtRO1MoXe0-eaLD9DzsMh4LrY5dIcMXd_DeVAgcT793aP2SF84jxT8hG6nCh0RU7r_-rE-Ow83ExDpe0AeO_ddXekmVifjOmUJm5uOM_hAfb)
+* Sony PlayStation 1 (PSX): Uses the LSI R3000A-compatible "Geometry Transformation Engine" CPU (MIPS I), which runs in little-endian mode. [1] (https://en.wikipedia.org/wiki/MIPS_architecture_processors), [2] (https://ultimatepopculture.fandom.com/wiki/MIPS_architecture)
+* Sony PlayStation 2: Powered by the 64-bit "Emotion Engine" (Toshiba R5900 core, MIPS III/IV hybrid), configured in little-endian mode. [1] (https://en.wikipedia.org/wiki/MIPS_architecture)
+* Sony PlayStation Portable (PSP): Employs two MIPS32 R4000-based cores, both hardwired in little-endian mode. [1] (https://en.wikipedia.org/wiki/Category:MIPS-based_video_game_consoles)
+* MIPS Handheld Clones / Emulators: Retro handheld devices (like the Data Frog SF2000, Dingoo A320, or GCW Zero) that utilize Ingenic or Hi-Chip MIPS24KEc microprocessors run on Linux ecosystem branches built natively for little-endian MIPS (mipsel). [1] (https://en.wikipedia.org/wiki/Category:MIPS-based_video_game_consoles), [2] (https://retrocatalog.com/retro-handhelds/categories/architecture/MIPS)
 
 Are you writing an assembly payload, developing a cross-compiler, or dealing with ROM hacking/emulation for the N64? Let me know, and I can give you the exact structural code or byteswapping macros you need!

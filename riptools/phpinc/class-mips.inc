@@ -511,6 +511,42 @@ update_list:
 		return $asm;
 	}
 	//////////////////////////////
+	public static function list_bd27( string &$ram, bool $le=false ) : array
+	{
+		$list = [];
+		$len  = strlen($ram) & ~3;
+		for ( $i=0; $i < $len; $i += 4 )
+		{
+			// addiu  sp  sp  u16
+			// 9      1d  1d  u16
+			// = [--1- -1][11 1-1][1 11-1]
+			// = 27 bd
+			// 27bd ffe8  func start
+			// 27bd   18  func end
+			if ( $le )
+			{
+				// e8 ff bd 27
+				if ( substr($ram,$i+2,2) === "\xbd\x27" )
+				{
+					$b0 = ord( $ram[$i+0] );
+					$b1 = ord( $ram[$i+1] );
+					$list[$i] = ($b1 << 8) | $b0;
+				}
+			}
+			else
+			{
+				// 27 bd ff e8
+				if ( substr($ram,$i+0,2) === "\x27\xbd" )
+				{
+					$b2 = ord( $ram[$i+2] );
+					$b3 = ord( $ram[$i+3] );
+					$list[$i] = ($b2 << 8) | $b3;
+				}
+			}
+		} // for ( $i=0; $i < $len; $i += 4 )
+		return $list;
+	}
+	//////////////////////////////
 	public function is_reg( string $str ) : bool
 	{
 		$r = array_search($str, $this->reg);

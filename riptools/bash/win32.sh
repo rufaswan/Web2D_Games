@@ -147,7 +147,7 @@ else
 		fi
 
 		# update virtual desktop size
-		if [ $(grep [0-9]x[0-9] <<< "$t1")]; then
+		if [ $(grep [0-9]x[0-9] <<< "$t1") ]; then
 			desk="explorer /desktop=$WINEARCH-$deskid,$t1"
 			continue
 		fi

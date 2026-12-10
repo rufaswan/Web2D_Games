@@ -31,7 +31,8 @@ class sh
 	{
 		$args = func_get_args();
 		$fmt = array_shift($args);
-		$cmd = escapeshellcmd( vsprintf($fmt, $args) );
+		//$cmd = escapeshellcmd( vsprintf($fmt, $args) );
+		$cmd = vsprintf($fmt, $args);
 
 		$out = [];
 		exec($cmd, $out);
