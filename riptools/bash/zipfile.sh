@@ -43,6 +43,11 @@ while [ "$1" ]; do
 			esac
 		fi
 	else
+		# left-trim -
+		# ${1%%[^-]*} : Strips everything from the first non-- character (d) to the end of the string, leaving just the leading hyphens: "--"
+		# ${1#"--"}   : Strips that exact "--" prefix from the left side of $1
+		t1=${t1#"${t1%%[^-]*}"}
+
 		case "$t1" in
 			'zip')  [ $(which zip  ) ] && zip=(zip zip   -r -y -9);;
 			'7z' )  [ $(which 7z   ) ] && zip=(7z  7z  a -r -y -w/tmp);;

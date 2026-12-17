@@ -65,7 +65,7 @@ function pngchunk( string $name, string $data, bool $zlib=false ) : string
 //////////////////////////////
 function clut2png( clutdata &$img, string $fname ) : void
 {
-	echo "== clut2png( $fname )\n";
+	tool::trace(__FUNCTION__, $fname);
 	$plte = '';
 	$trns = '';
 	$pal = &$img->pal;
@@ -102,7 +102,7 @@ function clut2png( clutdata &$img, string $fname ) : void
 
 function rgba2png( clutdata &$img, string $fname ) : void
 {
-	echo "== rgba2png( $fname )\n";
+	tool::trace(__FUNCTION__, $fname);
 	pngfilter($img->pix, $img->w, $img->h, 4);
 
 	// PNG 8-bit RGBA

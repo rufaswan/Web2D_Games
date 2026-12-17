@@ -98,9 +98,7 @@ function srt_rip {
 	echo "srt=$info"
 	[ "$info" ] || return
 
-	local sub
-	local index
-	local lang
+	local sub  index  lang
 	for sub in $info; do
 		IFS=','  read -r  index  lang <<< "$sub"
 		ffmpeg -y  -v 0 \

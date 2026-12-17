@@ -47,6 +47,7 @@ function markdown( string $fname ) : void
 	$file = file_get_contents($fname);
 	if ( empty($file) )  return;
 
+	tool::trace(__FUNCTION__, $fname);
 	$cnt_goto = 0;
 	while (1)
 	{
@@ -85,13 +86,14 @@ function markdown( string $fname ) : void
 		$file = str_replace("($goto)", "($dst)", $file);
 			$cnt_goto++;
 
+		printf('%x', $cnt_goto & 0xf);
 		sleep(1);
 	} // while (1)
 
 	if ( $cnt_goto < 1 )
 		return;
 
-	tool::notice('found', $cnt_goto);
+	tool::trace('found', $cnt_goto);
 	tool::save($fname.'.md', $file);
 }
 
