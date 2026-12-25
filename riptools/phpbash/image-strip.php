@@ -142,7 +142,7 @@ function giffile( string &$file, string $fname ) : bool
 				break;
 
 			case "\x2c":  // Image Descriptor Block
-				$sub = tool::substr($file. $pos, 10);
+				$sub = tool::substr($file, $pos, 10);
 				$new .= $sub;
 				$pos += 10;
 

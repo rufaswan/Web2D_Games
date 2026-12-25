@@ -42,12 +42,8 @@ function goto_url( array &$resp ) : string
 	return '';
 }
 
-function markdown( string $fname ) : void
+function find_goto( string &$file ) : int
 {
-	$file = file_get_contents($fname);
-	if ( empty($file) )  return;
-
-	tool::trace(__FUNCTION__, $fname);
 	$cnt_goto = 0;
 	while (1)
 	{
@@ -90,11 +86,44 @@ function markdown( string $fname ) : void
 		sleep(1);
 	} // while (1)
 
-	if ( $cnt_goto < 1 )
-		return;
+	if ( $cnt_goto > 0 )
+		tool::trace('found goto', $cnt_goto);
+	return $cnt_goto;
+}
 
-	tool::trace('found', $cnt_goto);
-	tool::save($fname.'.md', $file);
+function find_search( string &$file ) : int
+{
+	$cnt_search = 0;
+	while (1)
+	{
+		// (https://www.google.com/search?kgmid=...&q=...)
+		$p1 = strpos($file, ' (https://www.google.com/search');
+		if ( $p1 === false )
+			break;
+
+		$p2 = strpos($file, ')', $p1+31);
+		$search = substr($file, $p1, $p2-$p1+1);
+
+		$file = str_replace($search, '', $file);
+			$cnt_search++;
+	} // while (1)
+
+	if ( $cnt_search > 0 )
+		tool::trace('found search', $cnt_search);
+	return $cnt_search;
+}
+
+function markdown( string $fname ) : void
+{
+	$file = file_get_contents($fname);
+	if ( empty($file) )  return;
+
+	tool::trace(__FUNCTION__, $fname);
+	$cnt_goto   = find_goto  ($file);
+	$cnt_search = find_search($file);
+
+	if ( $cnt_goto > 0 || $cnt_search > 0 )
+		tool::save($fname.'.md', $file);
 }
 
 for ( $i=1; $i < $argc; $i++ )

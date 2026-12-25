@@ -93,6 +93,10 @@ class jsonpretty
 			return sprintf('"%s"', $val);
 		}
 
+		// is bool
+		if ( (bool)$val === $val )
+			return ( $val ) ? 'true' : 'false';
+
 		// is int/float
 		//   19.0000001
 		// = 19.000000

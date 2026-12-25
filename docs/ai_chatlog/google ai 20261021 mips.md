@@ -1802,11 +1802,11 @@ Here is how the major MIPS-powered home consoles and handhelds interpret a 32-bi
 
 🔴 Big-Endian MIPS Systems
 
-Nintendo 64 (https://www.google.com/search?kgmid=%2Fm%2F05h5m&q=Nintendo+64)
+Nintendo 64
 
 Powered by the 64-bit NEC VR4300 CPU (based on MIPS III). Nintendo configured this system to run strictly in big-endian mode. When reading a 32-bit integer (.word) from memory via assembly (e.g., lw), the most significant byte (MSB) is stored at the lowest memory address.
 
-iQue Player (https://www.google.com/search?kgmid=%2Fm%2F04640p&q=iQue+Player)
+iQue Player
 
 A localized Chinese home console version of the Nintendo 64 integrated into a controller, using a MIPS-based SoC that retains the identical big-endian architecture. [1] (https://www.youtube.com/watch?v=elXw_w93fsU&t=35), [2] (https://www.youtube.com/watch?v=fMRspZ6SV20), [3] (https://faculty.kfupm.edu.sa/ICS/raharja/ics233071/ics233_071_lab-2.pdf), [4] (https://academickids.com/encyclopedia/index.php/MIPS_architecture), [5] (https://en.wikipedia.org/wiki/Category:MIPS-based_video_game_consoles)
 
