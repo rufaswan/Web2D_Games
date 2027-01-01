@@ -1,7 +1,50 @@
 ======================
+== Genso Suikoden 3 ==
+======================
+59 join automatically
+	3+2  Hugo   chap 1 2 3
+	7+4  Chris  chap 1 2 3 (1 story death)
+	6    Geddoe chap 1 2 3
+	9    Thomas chap 1 2
+	10+3 chap 4 (1 story death)
+	4+7  chap 5
+	4    Luc
+49  optional
+	28  chained
+		1  Koroku  [Koichi  Connie  Kosanji  Kogoro]
+		4  Billy  Melville  Elliot  Alanis
+		3  Mio  Goro  Tuta
+		2  Augustine  Gordon
+		2  Watari  Ayame
+		2  Kathy  Kenji
+		3  Nei  Toppo  Shabon
+		3  Futch  Bright  Sharon
+		2  Belle  Gadget Z
+		2  Estella  Rody
+		2  Rhett  Wilder
+		2  Viki  Viki young
+	18  fixed
+		4  Scott  Jeane  Arthur  Ernie
+		3  Peggi  Twaikin  Guillaume
+		3  Kidd  Sanae Y  Mamie
+		2  Mel  Barts
+		2  Nadir  Mike
+		2  Wan-Fu  Emily
+		1  Dominic
+		1  Edge
+	3  moving
+		1  Hortex VII
+		1  Landis
+		1  Jefferson
+=108
+
+Skill Shop / cost
+	20/amazing - 30/talent - 40/good - 50/normal - 60/time
+	comment is SP cost, not max rank
+
+======================
 == Genso Suikoden 5 ==
 ======================
-
 name prince
 arc - Lordlake
 arc - Stormfist

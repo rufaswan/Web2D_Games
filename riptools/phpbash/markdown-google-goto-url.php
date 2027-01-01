@@ -65,13 +65,14 @@ function find_goto( string &$file ) : int
 		// -O /dev/null: Discards the tiny 227-byte redirect body so your directory doesn't fill up with goto?url=... files.
 		// 2>&1: Redirects stderr to stdout so grep can read the headers.
 		$wget = 'wget'
+			. ' --random-wait'
 			. ' --no-config'
 			. ' --no-hsts'
 			. ' --no-check-certificate'
 			. ' --server-response'
 			. ' --max-redirect=0'
-			. ' --output-document=/dev/null'
 			. ' --user-agent="Mozilla/5.0 (Linux; Android 5.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.66 Mobile Safari/537.36"'
+			. ' --output-document=/dev/null'
 			. ' "https://www.google.com%s" 2>&1';
 		$res = sh::exec($wget, $goto);
 

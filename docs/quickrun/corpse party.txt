@@ -1,0 +1,184 @@
+================================
+== Corpse Party Blood Covered ==
+================================
+
+-     EXCH
+CH 1  1 - -
+CH 2  - - - - -
+CH 3  2 - - - -
+CH 4  4 - - - - 3
+CH 5  6 a - 5 - 8 - 7
+
+CH 1
+Naomi
+	- 2F  1-A , board -> use north -> 2-A ->
+	| - [NW stair , key -> 3-A -> FLAG 3A]
+	- 2F  east , board -> NE stair ->
+	- 3F  girl toilet ->
+	- NE stair -> 2F -> SE stair ->
+	- 1F  5-A , key ->
+	- 2F  infirmary -> Black Mist [HP 0 => *3*]
+	- [if no FLAG 3A => *2*]
+
+CH 2
+Yui
+	- 2F west -> [1-A , Power Stone] -> NW stair , key -> 3-A
+Yoshiki
+	- 2F  1-A -> SW stair ->
+	- 1F  4-A , crowbar -> Mad Ayumi/entrance
+	| - [ignore => FLAG GONE]
+	| - [Ghost Boy => *2*]
+	- 2F  1-A , pulley
+	- 1F  4-A , pulley -> [Ghost Boy => *2*]
+	- [if FLAG GONE => *3*]
+	- 1F  SE stair ->
+	- SE stair -> 2F -> NE stair ->
+	- 3F  girl toilet -> Mad Ayumi/toilet
+	| - [NE stair => *4*]
+	| - girl toilet ->
+	- 2F  infirmary -> SE stair ->
+	- 1F  northeast , doll body -> SW stair
+	- 2F  NW stair , doll head ->
+	- [all 5 cursed dying message => *5*]
+	- SW stair -> 1F -> SE stair ->
+	- 2F  infirmary
+
+CH 3
+Satoshi
+	- 1-A , board -> [Scented Beads] -> 2-A -> cursed dying message 1 ->
+	- 2F  SW stair ->
+	- 1F  entrance , cursed dying message 2 ->
+	| - [Ghost Boy => *2*]
+	- SE stair -> 2F -> NE stair , key ->
+	- 3F  girl toilet ->
+	- 2F  infirmary -> east , crowbar ->
+	- 3F  boy toilet ->
+	- NE stair -> 2F -> SE stair ->
+	- 2F  1-A , key ->
+	- 1F  hallway -> Another ->
+	- a1F  boy toilet -> west stair
+	- a2F  art room -> Mitsuki -> west stair -> girl toilet -> west stair ->
+	| - [damage floor , HP 0 => *5*]
+	- a1F  entrance
+Yuka
+	- a1F  hallway ->
+	| - [Ghost Girl => *3*]
+	- a2F  Mitsuki ->
+	- a1F  entrance , kisami ->
+	- a2F  art room , all 3 hints ->
+	- a1F  music room , holy shoes ->
+	- a2F  east , unseal stone -> girl toilet
+Satoshi
+	- [all 5 cursed dying message => *4*]
+
+CH 4
+Satoshi
+	- 2F  east -> NE stair , Naomi phone ->
+	- 3F  girl toilet
+	| - [find stool => failed , FLAG DEAD]
+	| - support + untie ->
+	- 2F  infirmary ->
+	- 1F  hallway
+	| - [if FLAG DEAD]
+	| | - 2F  infirmary , Tohko ->
+	| | - 1F  5-A -> northeast , Seiko phone ->
+	| | - 2F  infirmary
+	| | | - [Naomi + Seiko phone => *6*]
+	| | | - [=> *3*]
+Ayumi
+	- 1F  hallway ->
+	- 2F  infirmary , doll ->
+	- SE stair -> 1F -> SW stair
+	- 2F  2-A ->
+	- 1F  west , hint 1 -> northeast , tongue 1 ->
+	- 2F  infirmary
+Satoshi
+	- 1F  hallway -> northeast , Seiko phone ->
+	- 2F  infirmary
+	- 1F  5-A , key -> staff room
+Ayumi
+	- 1F  entrance , hint 2 ->
+	- 2F  west , key -> 1-A , pulley ->
+	- 1F  pool , key -> Mad Ayumi/pool
+	| - [countdown 0 => *5*]
+	| - [control room -> drain pool => *4*]
+	| - locker room -> correct tile ->
+	- 1F  pool , handle -> control room -> pool , tongue 2 ->
+	- 1F  Headless Girl -> SE stair , hint 3 + tongue 3 ->
+	| - [wrong ghost => *2*]
+	- 1F  Ghost Girl
+
+CH 5
+Yuka
+	- a2F  west stair
+	- a1F  entrance -> east ->
+	| - [Kisami => FLAG KISAMI]
+	- west stair -> 2F -> east stair
+	- a1F  entrance , key ->
+	- east stair -> 2F -> west stair
+	- a1F  entrance -> hallway
+	- 1F  SE stair -> 2F east
+Ayumi
+	- real world
+	| - [if not FLAG KISAMI]
+	| | - [not return => FLAG STAY]
+	| | - return ->
+	- 2F  1-A , marble statue ->
+	- 1F  west , Naomi id
+BOTH
+	- REGROUP at 1F near staff room
+	- Ayumi to Satoshi = marble statue
+
+PARTY SWITCH = Satoshi + Ayumi
+Satoshi
+	- a1F  hallway -> boy toilet , Yuka shoes ->
+	- a1F  west stair , Morishige phone ->
+	- a1F  entrance , Yuka + tape ->
+	- 1F  hallway -> 2F east , switch
+	- 1F  staff room -> 3F girl toilet
+	- [1F  staff room]
+	| - [if FLAG KISAMI or FLAG STAY => *4*]
+Ayumi
+	- 1F  entrance , Naho Diary 1
+	- 2F  center (west) , Naho Diary 2
+	- 1F  west , Naho Diary 3
+	- 2F  science (2-A) , Naho Diary 4 + key
+	| - [Model/Hammer => *3*]
+	- 2F  1-A , Naho Diary 5
+	- 3F  data room
+	| - [all 5 Naho Diary => FLAG NAHO + red statue]
+BOTH
+	- REGROUP at 3F pentagram
+	- Ayumi to Satoshi = Naomi id + red statue
+
+Satoshi
+	- 3F  pentagram -> 1F staff room ->
+	- 2F  2 statue -> infirmary -> east , cat plushie
+	- 2F  east -> 1F  hallway , key
+	- a1F  west stair ->
+	- a3F  principle room , tongue ->
+	- forced PARTY SWITCH
+Ayumi
+	- 3F  pentagram -> 2F west -> spell room
+	- forced PARTY SWITCH
+PARTY SWITCH OFF
+
+Satoshi
+	- 1F  sealed room
+	| - puzzle -> switch -> puzzle ->
+	| - butcher room , Naomi leave
+	| - [toilet]
+	| | - [take Yuka => FLAG YUKA]
+	| - Ayumi + Yoshiki
+	| | - [no FLAG NAHO => *8*]
+	| | - [return to fork => *5*]
+	| - Sachiko
+	| | - only tongue + cat plushie
+	| | | - [any => *6*]
+	| | - chant
+	| | | - if FLAG YUKA =5 , else =6
+	| | | - [any => *7*]
+	- escape the school
+	| - [7th bell => *7*]
+	| - 1F  hallway
+	| | - if FLAG YUKA => *2* , else *1*

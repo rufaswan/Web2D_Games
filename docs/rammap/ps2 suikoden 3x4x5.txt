@@ -1,4 +1,183 @@
 ======================
+== Genso Suikoden 3 ==
+======================
+
+a0 &= ffff
+16c8a18  jal 16c6650 // get char stats
+	a2 = a0
+	if u(a2-1) >= d8
+		return 0
+	if u(a2-d2) >= 4  // 0...d2  d7...ffff
+		v0 = lbu(19705c8 + a2)
+		a0 = 1975500
+		return (v0 * 8c) + a0
+	v0 = 196c40c // 197-3bf4
+	return v0 + (a2 * 8c)
+16c8a20  dmove a0, v0
+
+19736e4 + 4 * 8c // 4 dogs
+
+Char Stats = 8c
+	00-0e  // 58c-59a
+		16c7090  lbu  v0, 10(v1)
+	00  int16  exp   (max=3e7)
+	02
+	04  int32  skill (max=1869f)
+	08  int16  kill
+	0a
+	0c  int8  weapon id
+	0d  int8  weapon level
+	0e
+		16c7238  lbu  a0, e(s1)
+	10-1f  // 59c-5ab
+		00  skill 1
+		02  skill 2
+		04  skill 3
+		06  skill 4
+		08  skill 5
+		0a  skill 6
+		0c  skill 7
+		0e  skill 8
+
+		00  skill id (00=end list)
+		01  skill level (1=E  2=D  3=C  4=B  5=B+  6=A  7=A+  >8=S)
+	20  int16  STR
+	22  int16  TEC
+	24  int16  MAG
+	26  int16  EVD
+	28  int16  DEF
+	2a  int16  RST
+	2c  int16  AGI
+	2e  int16  LCK
+	30  int16  hp
+	32  int16  max hp
+	34
+		16c81dc  lw  v0, 34(s1)
+	38  int8[4]  mp
+	3c  int8[4]  max mp
+	40  int8  level
+		16c88f8  lbu  v0, 40(a0)
+	41
+	42
+	43
+	44-54  // 5d0-5e8
+		44  rune head  // 5d0
+		4c  rune right // 5d8
+		54  rune left  // 5e0
+		16dd380  lhu  v0, 0(v0)
+	5c-8c  // 5e8-610
+		5c  helmet // 5e8
+		64  armor  // 5f0
+		6c  shield // 5f8
+		74  bag 1 // 600
+		7c  bag 2 // 608
+		84  bag 3 // 610
+		16dd358  lhu  v0, 0(v0)
+		16dd4a4  lhu  v1, 0(v0)
+
+Skill ID
+	01  Swing
+	02  Hit
+	03  Damage
+	04
+	05
+	06
+	07
+	08
+	16  Magic Resist
+	2f+  *invalid*
+
+Item / Rune ID
+	00  *none*
+	01-15  item
+	16-25  scroll
+	26-a0  food
+		2b  crab rice bowl
+	a1-c0  helmet
+		a1-ab  cap
+		ac-b5  helm
+		b6-c0  bandana
+	c1-106  armor
+		c1-ce  full  armor
+		cf-dc  half  armor
+		dd-ea  light armor
+		eb-f8  robe
+		f9-106  cloth
+	107-10f  shield
+	110-116  shoe
+	117-121  ring
+	122-128  glove
+	129-13c  accessory
+		135  yellow scarf
+		13b  rose brooch
+	13d-1ce  rune
+		13d-140  fire
+		141-144  lightning
+		145-148  wind
+		149-14b  water
+		14c-14e  earth
+		1b9  champion
+		1c8  2x MAG 0.5x RST
+		1c9  2x STR 0.5x DEF
+	1cf-1eb  decoration
+		1cf  dragon  statue s
+		1d0  goddess statue s
+		1d1  knight  statue s
+		1d2  hex doll s
+	1ec-1f0  cooking
+	1f1-1ff  trade
+		1f8  deer antler
+	200-202  farm
+		202  grape
+	203-206  hammer
+		203  lv  9 iron
+		204  lv 12 copper
+		205  lv 15 silver
+		206  lv 16 golden
+	207-20a  farm seed
+	20b-20f  metal set
+	210-237  recipe
+	238-243  old book
+	244-249  theather
+	24a-24f  dog house
+	250-256  bath
+	257-264  key item
+		263  screw
+	265+  *invalid*
+	item |= 8000 , =?item
+
+RAM 19753f0  int32  money (max=f423f)
+RAM 19753f4  int16[7]  party char id
+	[0] always 00
+	[1-6] 00=empty
+RAM 1975412  int16     support char id
+RAM 1975420  int8[6]   party slot
+	[0-5] 00=empty (as [0] always 00)
+RAM 1975500 = party stats
+	[0] all zero / dummy
+RAM 1979240  int64[]  party bag
+RAM 1979330  int64[]  storeroom
+
+Char ID
+	01->01  Hugo
+	02->02  Chris
+	03->03  Gaddoe
+	1d->1c  Thomas
+	0a->0a  +Ruru
+	38->32  +Guillaume (?)
+	3d->37  +Jinba
+	3f->39  +Luc
+	41->3a  +Yuber
+	42->3b  +Sera
+	52->4b  Emily
+	89->6d  Iku
+	d2-d5  4 dogs
+
+======================
+== Genso Suikoden 4 ==
+======================
+
+======================
 == Genso Suikoden 5 ==
 ======================
 

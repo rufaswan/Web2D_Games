@@ -1,0 +1,78 @@
+============
+== Maximo ==
+============
+RAM 264358
+	48  int32  hp    (=8)
+	4c  int32  armor (=2)
+	50  int32  life  (max=63)
+	54  int32  coin  (max=270f)
+	58  int32  fairy (max=270f)
+	5c  int32  key   (max=63)
+	60  int32  skull (max=63)
+
+2643a0  hp
+	151c88  paddub  s1, a2, 0
+	151ccc  addiu   s7, v0, 48
+	151cd4  subu    s1, v0, s1
+
+	152168  sw      s1, 0(s7)
+
+2643a8  life
+	151fc0  lw     v0, 58(s3)
+	151fc4  addiu  v0, -1
+	151fcc  sw     v0, 58(s3)
+
+2643ac  coin = need 100.0 to save
+	151874  paddub  s0, a2, 0
+	15189c  addu    s0, a2, a3
+
+	151934  if                2(s4)   >  s0
+	15197c  if              34c(s2)   != 0
+	151b0c  if ( -7db4(gp) * 54(s2) ) >  s0
+
+	15192c  lh      v0, 2(s4) // v0=270f
+	151930  slt     at, v0, s0
+	151934  beqz    at, 151c00
+	15193c  b       151c00
+	151940  paddub  s0, v0, 0
+	151c00  sw      s0, 0(s6)
+
+2643b4  key
+
+ram 264774 = abilities[20]
+Ability ID
+	00  great sword
+	01  wild spin attack
+	02  double slash
+	03  critical
+	04  magic shot        (sword power up)
+	05  tyrant mask       (max armor)
+	06  shield shot       (shield)
+	07  wide shock wave
+	08  shock wave attack
+	09  thief eye
+	0a  doom strike       (sword power up)
+	0b  hovering shield   (shield + shield shot)
+	0c  -
+	0d  -
+	0e  protection
+	0f  -
+
+	10  -
+	11  -
+	12  -
+	13  storm shield      (shield)
+	14  snatch shield     (shield)
+	15  lightning attack  (shield)
+	16  -
+	17  super shield shot (shield + shield shot)
+	18  -
+	19  -
+	1a  -
+	1b  renoru kiss
+	1c  mamba mary kiss
+	1d  aurora lee kiss
+	1e  sephony kiss
+	1f  -
+
+	ff  *none*
